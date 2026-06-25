@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coupon Validator Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Coupon Admin</h1>
+      </div>
+      <nav>
+        <button id="navDashboard" class="nav-link active">Dashboard</button>
+        <button id="navSettings" class="nav-link">Settings</button>
+      </nav>
+      <div class="logout-panel">
+        <button id="logoutBtn" class="button secondary">Log Out</button>
+        <p id="statusText">Signed in as Admin</p>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p>Validate coupon codes, calculate discounts, and manage offers.</p>
+        </div>
+      </header>
+
+      <section id="dashboardSection" class="panel active">
+        <div class="card grid-2">
+          <div>
+            <label for="orderAmount">Order Amount</label>
+            <input id="orderAmount" type="number" min="0" value="100" />
+          </div>
+          <div>
+            <label for="couponCode">Coupon Code</label>
+            <input id="couponCode" type="text" placeholder="Enter coupon code" />
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button id="applyBtn" class="button primary">Apply Coupon</button>
+          <button id="resetBtn" class="button secondary">Reset</button>
+        </div>
+
+        <div id="resultCard" class="result-card hidden">
+          <p id="discountMessage" class="message"></p>
+          <p><strong>Original:</strong> $<span id="originalAmount">0.00</span></p>
+          <p><strong>Discount:</strong> <span id="discountPercent">0%</span></p>
+          <p><strong>Final Total:</strong> $<span id="finalAmount">0.00</span></p>
+        </div>
+
+        <div class="info-box">
+          <h3>Active Coupon Codes</h3>
+          <ul id="couponList"></ul>
+        </div>
+      </section>
+
+      <section id="settingsSection" class="panel">
+        <div class="card settings-card">
+          <h3>Manage Valid Coupon Codes</h3>
+          <div class="grid-3">
+            <div>
+              <label for="editCode">Coupon Code</label>
+              <input id="editCode" type="text" placeholder="SAVE10" />
+            </div>
+            <div>
+              <label for="editDiscount">Discount %</label>
+              <input id="editDiscount" type="number" min="1" max="100" placeholder="10" />
+            </div>
+            <div>
+              <label for="editMessage">Message</label>
+              <input id="editMessage" type="text" placeholder="Save 10% on your order" />
+            </div>
+          </div>
+          <div class="actions-row">
+            <button id="addCodeBtn" class="button primary">Add / Update Code</button>
+            <button id="deleteCodeBtn" class="button secondary">Delete Code</button>
+          </div>
+        </div>
+
+        <div class="card log-card">
+          <h3>Action Log</h3>
+          <div id="settingsLog" class="log-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
